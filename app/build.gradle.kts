@@ -21,8 +21,8 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         ndk {
-            // omitting "armeabi-v7a", "x86"
-            abiFilters += listOf("arm64-v8a", "x86_64")
+            // omitting "armeabi-v7a", "x86", why not
+            abiFilters += listOf("armeabi-v7a", "x86", "arm64-v8a", "x86_64")
         }
     }
 
@@ -44,18 +44,8 @@ android {
 
 chaquopy {
     defaultConfig {
-        version = "3.14"
         buildPython("/usr/bin/python3")
     }
-    /*
-    productFlavors {
-
-        getByName("py310") { version = "3.10" }
-        getByName("py311") { version = "3.11" }
-    }
-
-    sourceSets { }
-     */
 }
 
 dependencies {
