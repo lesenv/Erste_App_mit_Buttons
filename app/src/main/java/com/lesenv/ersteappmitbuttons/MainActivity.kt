@@ -6,8 +6,10 @@ import android.widget.EditText
 import androidx.appcompat.app.AppCompatActivity
 import com.chaquo.python.Python
 import com.chaquo.python.android.AndroidPlatform
-import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.lesenv.ersteappmitbuttons.databinding.ActivityMainBinding
+
+import android.widget.TextView
+import android.widget.Toast
 
 class MainActivity : AppCompatActivity() {
 
@@ -29,6 +31,15 @@ class MainActivity : AppCompatActivity() {
             Python.start(AndroidPlatform(this))
 
         val py = Python.getInstance()
-        val absPath = py.getModule("app.py").callAttr("main").toString()
+        val newTask = py.getModule("tasks").callAttr("choose_task")
+        val newTaskString = newTask.callAttr("string").toString()
+// bei Arnd
+        // finding the textView
+        val textView: TextView = findViewById(R.id.tw_task)
+        //// Set an onClickListener to show a Toast message
+        textView.setText(newTaskString)
+        //textView.setOnClickListener {
+        //    Toast.makeText(this, "COMPUTER SCIENCE PORTAL", Toast.LENGTH_SHORT).show()
+        //}
     }
 }

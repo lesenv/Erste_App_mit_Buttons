@@ -17,4 +17,10 @@
         app:titleCentered="true"
         app:titleTextAppearance="@style/TextAppearance.AppCompat.Large" />
 
+    <TextView
+        android:id="@+id/tw_task"
+        android:layout_width="233dp"
+        android:layout_height="269dp"
+        android:text="TextView" />
+
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
